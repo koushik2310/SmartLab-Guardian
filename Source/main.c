@@ -83,8 +83,7 @@ void EINT0_ISR(void) __irq
 void init_EINT0(void)
 {
 		/* Configure P0.1 as EINT0 (Function 11) */
-		PINSEL0 &= ~(3U << 2);       // Clear P0.1 function-selection bits
-		PINSEL0 |=  (1U << 2);       // Select EINT0 function (as configured)
+		PINSEL0 |= (3 << 2);
 
 		/* Configure EINT0 for falling-edge detection */
 		EXTMODE  |=  (1U << 0);      // Enable edge-sensitive interrupt for EINT0
